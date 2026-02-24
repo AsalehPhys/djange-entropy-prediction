@@ -1,0 +1,73 @@
+{% extends 'predictor/base.html' %}
+
+{% block title %}Dashboard - Quantum Entropy{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>📊 Your Prediction History</h2>
+            <a href="{% url 'upload' %}" class="btn btn-primary">
+                + New Prediction
+            </a>
+        </div>
+        
+        {% if predictions %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>File</th>
+                            <th>System Size (N)</th>
+                            <th>Entropy</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in predictions %}
+                        <tr>
+                            <td>
+                                {{ p.uploaded_file.name|truncatechars:25 }}
+                            </td>
+                            <td>
+                                {% if p.system_size %}
+                                    {{ p.system_size }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if p.result %}
+                                    <strong>{{ p.result }}</strong>
+                                {% else %}
+                                    <span class="text-muted">Pending...</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if p.status == 'completed' %}
+                                    <span class="badge bg-success">✓ Completed</span>
+                                {% elif p.status == 'error' %}
+                                    <span class="badge bg-danger">✗ Error</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">⏳ Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ p.submitted_at|date:"M d, Y H:i" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p class="mb-0">No predictions yet. 
+                    <a href="{% url 'upload' %}" class="alert-link">Upload your first CSV file</a> to get started.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

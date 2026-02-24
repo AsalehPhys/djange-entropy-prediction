@@ -1,0 +1,33 @@
+{% extends 'predictor/base.html' %}
+
+{% block title %}Upload Data - Quantum Entropy{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🔮 Predict Entanglement Entropy</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Upload your experimental bitstring data (CSV format). 
+                    Each row should represent one measurement shot.
+                </p>
+                
+                <!-- Form starts here -->
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Render form fields -->
+                    {{ form.as_p }}
+                    
+                    <button type="submit" class="btn btn-primary btn-lg mt-3">
+                        Run Prediction
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
